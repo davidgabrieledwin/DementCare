@@ -9,3 +9,7 @@ Build with `npm ci` and `npm run build` (the npm lockfile matches the current Ag
 ## Frontend branch
 
 The landing page includes a guided three-capability journey and accessible FAQ. Use `/caregiver.html#patient` to open the simulated patient screen directly; `/caregiver.html` opens the caregiver overview. The portal brand links back to the landing page. All demos are fictional and browser-local. The frontend branch can be reviewed independently without changing main.
+
+## Editorial visual identity
+
+Approved design: warm paper (#f7f6f0), charcoal (#222821), deep forest (#243b32), terracotta (#c54f32), and muted sage (#c8d0bc). Lowercase wordmark, product-led split hero, editorial typography, ruled feature rows, dark caregiver section and an original SVG companion concept. The portal applies the same palette and more restrained geometry, while retaining its existing simulator scripts, accessible touch targets and forms. The Agora voice lab is unchanged. The illustration and schedule are conceptual examples, not hardware validation or real patient records.
