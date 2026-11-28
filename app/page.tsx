@@ -25,7 +25,7 @@ export default function Home() {
         <div className={styles.nav}>
           <Wordmark/>
           <nav className={styles.links} aria-label="Main navigation">
-            <a href="#about">Our purpose</a><a href="#features">The product</a><a href="#technology">Technology</a>
+            <a href="#about">Our purpose</a><a href="#features">The product</a><a href="#technology">Technology</a><a href="#faq">FAQ</a>
           </nav>
           <a className={styles.navButton} href="/caregiver.html">Caregiver portal <span aria-hidden="true">↗</span></a>
         </div>
@@ -44,7 +44,7 @@ export default function Home() {
           </div>
           <figure className={styles.heroVisual}>
             <div className={styles.figureLabel}>FIG. 01 — COMPANION CONCEPT</div>
-            <Image src="/demencare-companion.svg" width={340} height={350} alt="Illustrative physical companion with a large touchscreen displaying a lunch reminder, acknowledgement and postpone controls." priority className={styles.device}/>
+            <Image src="/demencare-companion.svg" width={340} height={350} alt="Illustrative physical companion with a large touchscreen displaying a lunch reminder, acknowledgement and postpone controls." priority sizes="(min-width: 1024px) 470px, (min-width: 768px) 360px, 85vw" className={styles.device}/>
             <figcaption className={styles.figureCaption}><span>Touch-first interface</span><span>ESP32-Mosaico concept</span></figcaption>
           </figure>
         </section>
@@ -81,7 +81,7 @@ export default function Home() {
         </section>
         <footer className={styles.footer}>
           <div className={styles.footerTop}><Wordmark/><p>A hackathon prototype. Not a clinically validated medical product, a diagnostic tool or a replacement for professional or family care. Browser reminders require an open page; live caregiver calls and hardware connectivity are not verified. Fictional data only.</p><a className={styles.textLink} href="#hero-title">Back to top ↑</a></div>
-          <div className={styles.footerBottom}><span>PHYSICAL AI HACKATHON MALAYSIA</span><span>DEMenCARE / 001</span></div>
+          <div className={styles.footerBottom}><span>PHYSICAL AI HACKATHON MALAYSIA</span><span>DEMENCARE / 001</span></div>
         </footer>
       </main>
     </div>

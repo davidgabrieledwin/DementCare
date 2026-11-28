@@ -13,3 +13,7 @@ The landing page includes a guided three-capability journey and accessible FAQ. 
 ## Editorial visual identity
 
 Approved design: warm paper (#f7f6f0), charcoal (#222821), deep forest (#243b32), terracotta (#c54f32), and muted sage (#c8d0bc). Lowercase wordmark, product-led split hero, editorial typography, ruled feature rows, dark caregiver section and an original SVG companion concept. The portal applies the same palette and more restrained geometry, while retaining its existing simulator scripts, accessible touch targets and forms. The Agora voice lab is unchanged. The illustration and schedule are conceptual examples, not hardware validation or real patient records.
+
+## Mobile-first revision
+
+Phone layouts are the base rules, with progressive enhancements at 480/768/800/1100px. The landing page keeps section navigation visible, uses full-width primary touch actions and stacks its product illustration. The care workspace uses bottom navigation, 16px form inputs, 44px+ touch controls, safe-area spacing, readable reminder rows, and a full-width patient mode without caregiver navigation. The original browser simulator JavaScript and Agora lab remain unchanged. Device and browser testing is still required.
