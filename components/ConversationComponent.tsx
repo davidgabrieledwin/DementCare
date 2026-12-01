@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import AgoraRTC, {
   useRTCClient,
   useLocalMicrophoneTrack,
@@ -369,6 +369,20 @@ export default function ConversationComponent({
   // INTERRUPTED must be included — if the agent's first turn is cut off,
   // messageList stays empty and the first interrupted turn is never shown.
   const messageList = useMemo(() => getMessageList(transcript), [transcript]);
+
+  // DemenCare text fallback: send each finished agent reply to the backend so
+  // the device screen shows it as text (covers speaker/audio failures).
+  const lastSentTurnRef = useRef<string | number | null>(null);
+  useEffect(() => {
+    const last = [...messageList].reverse().find((m) => String(m.uid) === agentUID && m.text);
+    if (!last || last.turn_id === lastSentTurnRef.current) return;
+    lastSentTurnRef.current = last.turn_id;
+    void fetch('/api/demencare/device/text', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: last.text }),
+    }).catch(() => {});
+  }, [messageList, agentUID]);
 
   const currentInProgressMessage = useMemo(() => {
     // The live partial turn renders separately from the completed history list.

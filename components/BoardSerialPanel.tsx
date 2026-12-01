@@ -5,11 +5,18 @@ import { Cpu, Trash2, Unplug, Usb, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 // Shows what an ESP board prints over its USB cable, using the browser's Web
-// Serial API (Chrome/Edge). No backend involved: the browser reads the port
-// directly. Lines that are JSON objects are shown as key/value cards; other
-// lines are shown as raw text.
+// Serial API (Chrome/Edge), and bridges the DemenCare IDEA to the backend:
+// - device -> backend: JSON lines with a "t" field (touch, card, presence,
+//   hello, pong) are POSTed to /api/demencare/device/events.
+// - backend -> device: the current screen is polled from
+//   /api/demencare/device/poll and written to the board as a JSON line
+//   whenever its version changes (protocol: device/IDEA_BRIEF.md).
+// Lines that are JSON objects are shown as key/value cards; other lines are
+// shown as raw text.
 
 const MAX_LINES = 200;
+const DEVICE_EVENT_TYPES = new Set(['hello', 'touch', 'card', 'presence', 'pong']);
+const encoder = new TextEncoder();
 const BAUD_RATES = [9600, 74880, 115200, 230400, 460800, 921600];
 
 type BoardLine = {
@@ -46,6 +53,9 @@ export function BoardSerialPanel() {
   const readerRef = useRef<ReadableStreamDefaultReader<string> | null>(null);
   const pipeDoneRef = useRef<Promise<void> | null>(null);
   const idRef = useRef(0);
+  const writerRef = useRef<WritableStreamDefaultWriter<Uint8Array> | null>(null);
+  const lastVersionRef = useRef(0);
+  const [bridged, setBridged] = useState(0);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -66,6 +76,22 @@ export function BoardSerialPanel() {
       json: parseLine(text),
     };
     setLines((prev) => [...prev, line].slice(-MAX_LINES));
+    const t = line.json?.t;
+    if (typeof t === 'string' && DEVICE_EVENT_TYPES.has(t)) {
+      // A rebooted board needs the current screen again.
+      if (t === 'hello') lastVersionRef.current = 0;
+      void fetch('/api/demencare/device/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(line.json),
+      }).catch(() => {});
+    }
+  }, []);
+
+  const writeLine = useCallback(async (obj: unknown) => {
+    const writer = writerRef.current;
+    if (!writer) return;
+    await writer.write(encoder.encode(`${JSON.stringify(obj)}\n`));
   }, []);
 
   const disconnect = useCallback(async () => {
@@ -73,6 +99,12 @@ export function BoardSerialPanel() {
     const port = portRef.current;
     readerRef.current = null;
     portRef.current = null;
+    try {
+      writerRef.current?.releaseLock();
+    } catch {
+      /* already released */
+    }
+    writerRef.current = null;
     try {
       await reader?.cancel();
     } catch {
@@ -101,6 +133,8 @@ export function BoardSerialPanel() {
       await port.open({ baudRate: baud });
       if (!port.readable) throw new Error('Port has no readable stream.');
       portRef.current = port;
+      writerRef.current = port.writable?.getWriter() ?? null;
+      lastVersionRef.current = 0;
 
       const decoder = new TextDecoderStream();
       pipeDoneRef.current = port.readable
@@ -137,6 +171,40 @@ export function BoardSerialPanel() {
       if (portRef.current) await disconnect();
     }
   }, [baud, disconnect, pushLine]);
+
+  // Backend -> device: push the current DemenCare screen when it changes.
+  useEffect(() => {
+    if (status !== 'connected') return;
+    let stopped = false;
+    const tick = async () => {
+      try {
+        const res = await fetch(
+          `/api/demencare/device/poll?since=${lastVersionRef.current}`,
+          { cache: 'no-store' },
+        );
+        const data = (await res.json()) as {
+          v: number;
+          screen: unknown;
+          listening: boolean;
+          changed: boolean;
+        };
+        if (!stopped && data.changed) {
+          lastVersionRef.current = data.v;
+          await writeLine({ t: 'screen', v: data.v, screen: data.screen });
+          await writeLine({ t: 'listening', on: data.listening });
+          setBridged((n) => n + 1);
+        }
+      } catch {
+        /* backend or port busy; retry next tick */
+      }
+    };
+    const id = setInterval(() => void tick(), 1000);
+    void tick();
+    return () => {
+      stopped = true;
+      clearInterval(id);
+    };
+  }, [status, writeLine]);
 
   // Release the port if the component unmounts while connected.
   useEffect(() => {
@@ -229,7 +297,7 @@ export function BoardSerialPanel() {
                 </Button>
                 <span className="ml-auto text-xs text-muted-foreground">
                   {status === 'connected'
-                    ? 'Connected'
+                    ? `Connected · ${bridged} screens sent`
                     : status === 'connecting'
                       ? 'Connecting'
                       : 'Not connected'}

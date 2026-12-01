@@ -1,0 +1,18 @@
+<svg viewBox="0 0 340 350" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="178" cy="316" rx="124" ry="14" fill="#7a8872" opacity=".3"/>
+<path d="M111 263 L88 308 L249 308 L231 261Z" fill="#66736a"/>
+<rect x="44" y="28" width="256" height="259" rx="25" fill="#aaa99c"/>
+<rect x="37" y="21" width="256" height="259" rx="25" fill="#e2e0d3" stroke="#989b8d"/>
+<rect x="47" y="31" width="236" height="229" rx="18" fill="#26312a"/>
+<rect x="57" y="42" width="216" height="209" rx="11" fill="#f8f6eb"/>
+<text x="72" y="63" font-family="Arial, sans-serif" font-size="9" fill="#667165" font-weight="700">MY DAY</text>
+<text x="258" y="63" text-anchor="end" font-family="Arial, sans-serif" font-size="10" fill="#667165">12:30</text>
+<g stroke="#a98538" stroke-width="1.7" fill="none"><circle cx="165" cy="96" r="13" fill="#d9bb75" stroke="none"/><path d="M165 75V80 M165 112V117 M144 96H149 M181 96H186 M150 81L154 85 M176 107L180 111 M180 81L176 85 M154 107L150 111"/></g>
+<text x="165" y="137" text-anchor="middle" font-family="Georgia, serif" font-size="21" fill="#283e31">Time for lunch.</text>
+<text x="165" y="153" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#727a6d">Your daily reminder</text>
+<rect x="76" y="169" width="178" height="30" rx="4" fill="#284435"/>
+<text x="165" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="white" font-weight="600">Acknowledge</text>
+<rect x="76" y="207" width="178" height="28" rx="4" fill="none" stroke="#bcc5b6"/>
+<text x="165" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#34473a">Remind me later</text>
+<g fill="#8b9082"><circle cx="146" cy="270" r="1.5"/><circle cx="154" cy="270" r="1.5"/><circle cx="162" cy="270" r="1.5"/><circle cx="170" cy="270" r="1.5"/><circle cx="178" cy="270" r="1.5"/></g>
+</svg>

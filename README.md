@@ -1,205 +1,101 @@
-# Agora Conversational AI Next.js Quickstart
+# DemenCare
 
-[![Build](https://github.com/AgoraIO-Conversational-AI/agent-quickstart-nextjs/actions/workflows/build-check.yml/badge.svg)](https://github.com/AgoraIO-Conversational-AI/agent-quickstart-nextjs/actions/workflows/build-check.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](https://nodejs.org/)
+**A physical, conversational memory and daily-support companion for people living with early-stage dementia, and the family who care for them.**
 
-Build a production-style voice agent in minutes with Next.js and the Agora Conversational AI Engine, including voice agent visualizer ([Agent UIKit](https://agoraio-conversational-ai.github.io/agent-uikit/)), live transcript, and real-time pipeline latency via `AGENT_METRICS` ([Agent Toolkit](https://github.com/AgoraIO-Conversational-AI/agent-client-toolkit-ts)).
+Built for the **Physical AI Hackathon Malaysia 2026** (Agora × Espressif). Track: **Social Impact**.
 
-## Prerequisites
+DemenCare runs on an **ESP-Mosaico** next to "Mak" (our fictional user, Siti Aminah). It speaks gentle reminders, answers questions **only from caregiver-approved records**, recognises printed **photo memory cards**, and connects her to her daughter with one "yes". Voice and calls run on **Agora Conversational AI** and **Agora RTC**.
 
-- [Node.js 22+](https://nodejs.org/en/download/)
-- [pnpm](https://pnpm.io/installation)
-- [Agora CLI](https://github.com/AgoraIO-Community/cli)
+> Hackathon prototype. All people and data are fictional. Not a medical device: it never gives medical advice, never changes doses and never treats a reminder response as proof that medicine was taken.
 
-## Run It
+---
 
-Getting started is quick and easy: install the CLI _(skip if you already have it)_ , scaffold the Next.js quickstart using the Agora CLI, install dependencies, and run.
+## What it does
 
-1. **Install the Agora CLI and sign in**
-   _(skip if `agora` is already on your PATH)_:
-
-   macOS and Linux:
-
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/AgoraIO/cli/main/install.sh | sh -s -- --add-to-path
-   ```
-
-   Windows PowerShell:
-
-   ```powershell
-   irm https://dl.agora.io/cli/install.ps1 | iex
-   ```
-
-   If the Windows install command fails in PowerShell, try running the macOS/Linux command from [Git Bash](https://git-scm.com/downloads/win), then open a new terminal and run `agora --help` to confirm the CLI is on your PATH.
-
-   Then verify and sign in:
-
-   ```bash
-   agora --help
-   agora login
-   ```
-
-   If `agora --help` is not found after install, close and reopen your terminal, then try again. If it still fails, check that the installer-added Agora CLI location is on your shell `PATH`.
-
-2. **Scaffold and run**
-   `agora init` clones the starter, binds an Agora project, and writes `.env.local`. (replace `my-nextjs-demo` with your own project name):
-
-   ```bash
-   agora init my-nextjs-demo --template nextjs
-   cd my-nextjs-demo
-   pnpm install
-   pnpm dev
-   ```
-
-3. Open [http://localhost:3000](http://localhost:3000) and click **Start conversation**.
-
-If the agent does not join or transcripts do not appear, run **`agora project doctor --deep`** to check credentials, feature enablement, network reachability, and local env binding.
-
-### Working from a clone of this repository
-
-Use this path if you already cloned **this** repo (for example to contribute or fork):
-
-```bash
-git clone https://github.com/AgoraIO-Conversational-AI/agent-quickstart-nextjs.git
-cd agent-quickstart-nextjs
-agora login
-agora project use <your-project>
-pnpm install
-agora project env write .env.local
-agora project doctor --deep
-pnpm dev
-```
-
-### Deploy to Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAgoraIO-Conversational-AI%2Fagent-quickstart-nextjs&project-name=agent-quickstart-nextjs&repository-name=agent-quickstart-nextjs&env=NEXT_PUBLIC_AGORA_APP_ID,NEXT_AGORA_APP_CERTIFICATE&envDescription=Agora%20credentials%20needed%20to%20run%20the%20app&envLink=https%3A%2F%2Fgithub.com%2FAgoraIO-Conversational-AI%2Fagent-quickstart-nextjs%23run-it&demo-title=Agora%20Conversational%20AI%20Next.js%20Quickstart&demo-description=Official%20Next.js%20quickstart%20for%20building%20browser-based%20voice%20AI%20with%20Agora&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2FAgoraIO-Conversational-AI%2Fagent-quickstart-nextjs%2Fmain%2F.github%2Fassets%2FConversation-Ai-Client.gif)
-
-To populate Vercel env vars from your bound Agora project:
-
-```bash
-agora project use <your-project>
-agora project env write .env.local
-rg "^(NEXT_PUBLIC_AGORA_APP_ID|NEXT_AGORA_APP_CERTIFICATE)=" .env.local
-```
-
-Copy those two values into Vercel Project Settings -> Environment Variables.
-
-### Environment variables
-
-Defined in [`env.local.example`](env.local.example).
-
-| Variable                     | Required | Notes                                                            |
-| ---------------------------- | :------: | ---------------------------------------------------------------- |
-| `NEXT_PUBLIC_AGORA_APP_ID`   |    ✅    | Agora Console → Project → App ID.                                |
-| `NEXT_AGORA_APP_CERTIFICATE` |    ✅    | Agora Console → Project → App Certificate. **Server-side only.** |
-
-The default agent configuration in [`app/api/invite-agent/route.ts`](app/api/invite-agent/route.ts) uses Agora-managed STT, LLM, and TTS, so no extra vendor API keys are required for the base quickstart.
-
-## Commands
-
-```bash
-# Dev
-pnpm dev                # start the Next.js dev server
-
-# Quality
-pnpm run lint           # eslint
-pnpm run typecheck      # tsc --noEmit
-pnpm run doctor         # local prereqs + env binding
-
-# CI / pre-ship
-pnpm run verify:api     # API contract checks
-pnpm run build          # production build
-pnpm run verify         # doctor + lint + typecheck + verify:api + build
-```
-
-Run `pnpm run verify` before shipping changes — it covers local prerequisites, lint, type safety, the core API route contracts, and the production build.
+| Capability | How it works |
+| --- | --- |
+| **Spoken reminders** | A server-side reminder engine fires medication, meal and routine reminders. The Agora agent speaks them (speak API) and the Mosaico shows a card with **Done / Later / Help**. "Later" re-prompts once; no reply is recorded as *no response* (never "missed"). |
+| **Grounded personal memory** | "When is Aisyah coming?" → the agent calls the `get_personal_fact` MCP tool → answers with who updated it and when. Missing, stale or conflicting records → "I'm not sure. Shall I call Aisyah?" |
+| **Photo memory cards** | A printed card (photo + name + small QR) held to the Mosaico camera → "This is Aisyah, your daughter. She is visiting today at 4:00 PM." QR, not face recognition. |
+| **Caregiver call** | After Mak agrees, the agent calls `request_caregiver_call`; the caregiver's phone rings in the portal, joins the same Agora RTC channel, and the agent steps out during the call. Status shown is the real call state. |
+| **Repeated questions** | Answered as patiently every time; the portal shows "asked 3 times today" as information for the caregiver, not a diagnosis. |
+| **Text fallback** | Every agent reply is also shown as text on the device; if audio fails, Mak can still read it (`DEMENCARE_TEXT_ONLY=1` forces text only). |
 
 ## Architecture
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./system-architecture-dark.svg">
-  <img src="./system-architecture.svg" alt="System architecture">
-</picture>
+![DemenCare architecture](docs/DemenCare_Architecture_v2.png)
 
-The browser fetches a combined RTC + RTM token (`buildTokenWithRtm`) from this app, joins the channel using a single RTC client, and uses RTM as the data channel for transcript, agent state, metrics, and error events. The Conversational AI Engine joins the same channel as the shared agent UID in [`lib/agora.ts`](lib/agora.ts) and runs the STT → LLM → TTS pipeline in Agora Cloud.
-
-## What You Get
-
-- browser voice client built with Next.js App Router
-- RTC audio plus RTM transcript and state events
-- server routes for token generation, invite, and stop
-- [`AgentVisualizer`](https://agoraio-conversational-ai.github.io/agent-uikit/) for agent state and a built-in transcript panel for live turns
-- per-stage latency header driven by `AGENT_METRICS`
-- Agora-managed default STT, LLM, and TTS configuration
-
-## How It Works
-
-1. The browser requests an RTC + RTM token from `/api/generate-agora-token`.
-2. The backend invites an Agora cloud agent with `/api/invite-agent`.
-3. The browser joins the channel and publishes mic audio.
-4. The client receives transcript, agent state, and `AGENT_METRICS` (per-stage latency) events over RTM.
-5. On end, the client calls `/api/stop-conversation`, logs out RTM, and unmounts the call view so Agora React hooks clean up RTC publish/join and the local microphone track.
-
-## Optional BYOK
-
-The base `.env.local` contract contains only Agora credentials. If you are migrating from a supported provider, uncomment the matching snippet in [`app/api/invite-agent/route.ts`](app/api/invite-agent/route.ts) and add its variables to your local environment.
-
-```bash
-# Deepgram STT
-NEXT_DEEPGRAM_API_KEY=...
-
-# OpenAI-compatible LLM
-NEXT_LLM_URL=https://api.openai.com/v1/chat/completions
-NEXT_LLM_API_KEY=...
-
-# ElevenLabs TTS
-NEXT_ELEVENLABS_API_KEY=...
-NEXT_ELEVENLABS_VOICE_ID=...
+```
+ESP-Mosaico (DemenCare IDEA)  ──Wi-Fi HTTPS──▶  DemenCare backend (Next.js API)  ◀──MCP tools──  Agora ConvoAI agent
+  screen · touch · QR camera      poll / events      store · reminder engine · MCP        speak API ──▶  (ASR → LLM → TTS)
+                                                            ▲                                   │
+Caregiver portal (/caregiver, phone) ── API + Agora RTC ────┘        Mak's companion (/voice) ◀─┘ Agora RTC + RTM
 ```
 
-## Repo Map
+| Part | Where |
+| --- | --- |
+| Website (partner design) | `app/page.tsx`, `app/demencare.module.css`, `public/` |
+| Mak's companion (voice station + device mirror) | `/voice` → `components/LandingPage.tsx`, `components/ConversationComponent.tsx`, `components/demencare/DeviceView.tsx` |
+| Live caregiver portal | `/caregiver` → `app/caregiver/page.tsx` |
+| Offline caregiver workspace & patient simulator (partner design, localStorage) | `/caregiver.html`, `public/demencare-app/` |
+| Voice agent (prompt, VAD, STT/LLM/TTS, MCP, speak/stop) | `lib/demencare/agent.ts`, started by `app/api/invite-agent` |
+| MCP tool server | `app/api/mcp` → `lib/demencare/mcp.ts` |
+| Reminders, cards, calls, device events | `lib/demencare/engine.ts` |
+| Demo data (in memory) | `lib/demencare/store.ts` |
+| Device API | `app/api/demencare/device/{poll,events,voice,text}` |
+| ESP-Mosaico app (IDEA, ESP-IDF, ESP32-S31) | `device/mosaico-idea/`, protocol `device/IDEA_BRIEF.md` |
+| Diagnostics | `/api/demencare/state`, `/api/demencare/agent-info`, `/api/demencare/selftest` |
 
-- `app/api/generate-agora-token/route.ts` — issues RTC + RTM tokens
-- `app/api/invite-agent/route.ts` — starts the agent session and configures the pipeline
-- `app/api/stop-conversation/route.ts` — stops the agent session
-- `components/LandingPage.tsx` — entry point: token fetch, RTM login, conversation lifecycle
-- `components/ConversationComponent.tsx` — RTC client, transcript state, `AGENT_METRICS`, mic release
-- `components/QuickstartConversationLayout.tsx` — in-call header, transcript rail, controls dock
-- `components/QuickstartPipelineMetrics.tsx` — per-stage latency chips in the header
-- `components/QuickstartTranscriptPanel.tsx` — live transcript rail
-- `components/QuickstartPreCallCard.tsx` — pre-call hero card
-- `lib/chat-completions.ts` — server-side custom LLM SSE handler used by the chat completions route
-- `lib/conversation.ts` — transcript normalization and visualizer state mapping
-- `AGENTS.md` — primary agent-facing guide
+### How Agora is used (and why it is central)
 
-## Troubleshooting
+- **Agora Conversational AI Engine** runs Mak's whole conversation (Deepgram STT → GPT-4o-mini → MiniMax TTS). It decides when to look things up and calls our backend through **MCP tools**: `get_personal_fact`, `get_today_schedule`, `record_reminder_response`, `request_caregiver_call`, `get_call_status`.
+- The **speak API** lets the backend make the agent talk first: reminders, memory-card introductions and call status.
+- **Agora RTC** carries Mak's voice to the agent and connects the caregiver's phone into the same channel for a person-to-person call. **RTM** carries transcripts and agent state to the companion screen.
 
-- **Agent does not join or transcripts are missing:** run `agora project doctor --deep`.
-- **`pnpm run doctor` fails:** run `agora project env write .env.local`, then retry.
-- **Manual clone / env values:** `agora project use <your-project>` then `agora project env write .env.local`.
-- **RTM login fails:** keep [`app/api/generate-agora-token/route.ts`](app/api/generate-agora-token/route.ts) on `RtcTokenBuilder.buildTokenWithRtm` — RTC-only tokens will not satisfy `rtm.login`.
-- **Transcript speakers inverted:** check the `uid === "0"` remap in [`components/ConversationComponent.tsx`](components/ConversationComponent.tsx).
-- **Agent never appears in channel:** ensure the shared agent UID in [`lib/agora.ts`](lib/agora.ts) is used by both the client and invite route.
+### The ESP-Mosaico
 
-## More Docs
+The DemenCare IDEA keeps the official Mosaico firmware (installed through Vibe Mode). Over Wi-Fi it polls `GET /api/demencare/device/poll` and redraws its 480×480 screen (home, reminder, answer, memory card, call), posts touches (`done`, `later`, `help`, `talk`) and QR memory-card scans to `POST /api/demencare/device/events`, and can start an on-device voice session with `POST /api/demencare/device/voice` (Agora RTSA, in progress). Wi-Fi credentials come from the device's saved settings. Camera frames are decoded on the device and never stored or uploaded.
 
-- [docs/ai/L0_repo_card.md](./docs/ai/L0_repo_card.md)
-- [docs/ai/RECIPE.md](./docs/ai/RECIPE.md)
-- [AGENTS.md](./AGENTS.md)
+**Status:** screens, touch and QR scanning are verified on the physical device. Voice currently uses the laptop/tablet next to the Mosaico (`/voice`); native on-device mic/speaker via RTSA is in progress.
 
-## Contributing
+## Run it
 
-Pull requests welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup and conventions.
+Requirements: Node.js 22+, pnpm (or npm), an Agora project with Conversational AI enabled, the [Agora CLI](https://github.com/AgoraIO-Community/cli).
 
-## Security
+```bash
+pnpm install
+agora login && agora project use <project> && agora project env write .env.local
+cloudflared tunnel --url http://localhost:3000        # public HTTPS URL for MCP tools + device
+# add to .env.local:
+#   DEMENCARE_PUBLIC_URL=https://<name>.trycloudflare.com
+#   DEMENCARE_AGORA_AREA=AP          # closest region to Malaysia
+#   DEMENCARE_REPROMPT_SECONDS=60    # demo timing
+#   DEMENCARE_NO_RESPONSE_SECONDS=30
+pnpm run build && pnpm start
+```
 
-Please do **not** open public issues for security reports. Email security@agora.io with details and reproduction steps.
+1. Laptop next to the Mosaico, Chrome: `<URL>/voice` → **Start conversation** (allow mic).
+2. Phone: `<URL>/caregiver` → send reminders, edit "Aisyah's visit", print memory cards, answer calls.
+3. Mosaico: build and install `device/mosaico-idea` with [esp-mosaico-vibe](https://github.com/esp-mosaico/esp-mosaico-vibe) (Vibe Mode, USB), with its backend URL set to `<URL>`.
 
-## License
+All environment variables are documented in `env.local.example`. Agent join uses a standard RTC+RTM token by default (the SDK's auto token returned "RTC connection error" on our project; check with `/api/demencare/selftest`).
 
-Released under the [MIT License](./LICENSE).
+## Demo script (2 minutes)
 
-## ESP board output panel (optional)
+1. The Mosaico speaks the morning medicine reminder; Mak taps **Done** → portal shows "Done by touch".
+2. She shows Aisyah's photo card → "This is Aisyah, your daughter…".
+3. "When is Aisyah coming?" → grounded answer; asked again → same patient answer; portal counts it.
+4. Aisyah changes the visit time on her phone → the next answer changes.
+5. "Is Aisyah bringing lunch?" → "I'm not sure. Shall I call her?" → "Yes" → the call connects on Aisyah's phone.
 
-`components/BoardSerialPanel.tsx` adds an **ESP board** button (bottom-left). It reads what an ESP board prints over its USB cable using the browser Web Serial API, so no backend is needed. Use Chrome or Edge on `http://localhost:3000`, click **ESP board**, choose the baud rate (default 115200), click **Connect board** and pick the COM port. JSON lines are shown as key/value cards; other lines are shown as raw text. Close other serial monitors first, because only one program can hold the port. Typings live in `types/web-serial.d.ts`. The rest of the app is unchanged.
+## Safety and privacy
+
+- The language model never states a personal fact unless a tool returned it.
+- No face recognition: memory cards use QR codes (biometric data is sensitive personal data under Malaysia's amended PDPA).
+- No continuous recording; camera frames stay on the device.
+- Never claims a caregiver answered unless the call state says so.
+- The API routes have no authentication — run them only in a protected test environment with fictional data.
+
+## Team docs
+
+`docs/DEMENCARE_WEBSITE.md` (routes and design), `docs/MOBILE_WEB_APP.md` (partner workspace), `device/IDEA_BRIEF.md` (device protocol), `AGENTS.md` (contributor guide). The original Agora quickstart notes are in [docs/AGORA_QUICKSTART.md](docs/AGORA_QUICKSTART.md).

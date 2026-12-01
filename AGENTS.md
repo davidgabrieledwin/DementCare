@@ -70,6 +70,11 @@ The sections below (Start Here, Patterns, Anti-Patterns, etc.) remain the canoni
 - `lib/conversation.ts`: transcript normalization and visualizer state mapping.
 - `env.local.example`: local environment template.
 - `scripts/verify-api-contracts.ts`: route contract verification.
+- `lib/demencare/`: DemenCare state (`store.ts`), agent start/speak/stop (`agent.ts`), reminders/cards/calls/device events (`engine.ts`) and the MCP tool server (`mcp.ts`).
+- `app/api/mcp/route.ts`: MCP endpoint (Streamable HTTP, JSON) the Agora agent calls when `DEMENCARE_PUBLIC_URL` is set.
+- `app/api/demencare/*`: state, facts, reminders, call, device poll/events and demo reset routes.
+- `app/caregiver/page.tsx`: caregiver portal. `components/demencare/DeviceView.tsx`: device screen mirror.
+- `device/IDEA_BRIEF.md`: ESP-Mosaico IDEA spec and USB serial JSON protocol bridged by `components/BoardSerialPanel.tsx`.
 
 ## Patterns
 

@@ -14,6 +14,7 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { LoadingSkeleton } from './LoadingSkeleton';
 import { QuickstartPreCallCard } from './QuickstartPreCallCard';
 import { BoardSerialPanel } from './BoardSerialPanel';
+import { DeviceView } from './demencare/DeviceView';
 
 // Dynamically import the ConversationComponent with ssr disabled
 const ConversationComponent = dynamic(() => import('./ConversationComponent'), {
@@ -256,6 +257,9 @@ export default function LandingPage() {
           )}
         </div>
       </div>
+
+      {/* DemenCare: mirror of the Mosaico screen + touch actions + laptop-camera card scan. */}
+      <DeviceView />
 
       {/* Optional: shows what an ESP board prints over USB (Web Serial, Chrome/Edge). */}
       <BoardSerialPanel />

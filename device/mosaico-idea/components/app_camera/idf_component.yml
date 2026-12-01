@@ -1,0 +1,5 @@
+dependencies:
+  mosaico_module_camera:
+    version: "*"
+    override_path: "../../../../submodule/esp-mosaico-bsp/components/mosaico_module_camera"
+  espressif/quirc: "==1.2.0~1"
